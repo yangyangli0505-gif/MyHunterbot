@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "myagent"
+version = "0.4.0"
+description = "A lightweight, dependency-light agent framework with harness-level engineering"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Yangyang Li" },
+]
+keywords = ["agent", "llm", "tool-use", "react", "rag"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "anthropic>=0.40.0",
+    "openai>=1.50.0",
+    "python-dotenv>=1.0.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+browser = ["playwright>=1.40.0"]
+rag = ["chromadb>=1.0.0", "sentence-transformers>=3.0.0"]
+mcp = ["mcp>=1.0.0"]
+all = [
+    "playwright>=1.40.0",
+    "chromadb>=1.0.0",
+    "sentence-transformers>=3.0.0",
+    "mcp>=1.0.0",
+]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.scripts]
+myagent = "myagent.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yyli/myagent"
+Repository = "https://github.com/yyli/myagent"
+Issues = "https://github.com/yyli/myagent/issues"
+
+# ============================================================
+# 包发现配置
+# ============================================================
+# 项目历史: 现有代码在仓库根目录, 顶层模块是 agent / compression / llm_client / token_counter,
+# 子目录是 permissions / tools / eval / examples.
+# 直接 setuptools 自动发现会把所有都打包, 但 examples / eval 不是公共 API.
+#
+# 这里显式列出哪些模块进 distribution.
+
+[tool.setuptools]
+# 顶层 .py 模块作为 py_modules
+py-modules = ["agent", "compression", "llm_client", "token_counter"]
+
+[tool.setuptools.packages.find]
+include = ["myagent*", "permissions*", "tools*"]
+exclude = ["examples*", "eval*", "*.tests*", "*.tests"]

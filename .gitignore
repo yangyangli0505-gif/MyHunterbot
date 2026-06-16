@@ -1,0 +1,36 @@
+# ---- 机密: 永远不进仓库 ----
+.env
+.env.*
+!.env.example
+# 浏览器登录态 cookie (小红书/X 等), 含登录凭据, 绝不上传
+cookies.json
+*cookies.json
+
+# ---- 运行时状态 (每台机器自己生成) ----
+.checkpoints/
+.memory/
+skills/product_hunter/.store/
+skills/product_hunter/eval/predictions.json
+*.db
+*.db-wal
+*.db-shm
+
+# ---- Python ----
+__pycache__/
+*.pyc
+.venv*/
+venv/
+
+# ---- 本地笔记 / 文档草稿 ----
+*.docx
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+
+# ---- SWE-bench 运行产物 ----
+swebench_runner/.repo_cache/
+swebench_runner/.workspaces/
+swebench_runner/predictions.jsonl
+.logs/
+logs/
